@@ -1,0 +1,2011 @@
+{
+  "formulario": {
+    "titulo": "Avaliação do Sistema de Transporte Público de Boa Vista - RR",
+    "descricao": "Pesquisa de satisfação e identificação de problemas no transporte público municipal",
+    "versao": "1.0",
+    "metodo_organizacao": "LATCH (Location, Alphabet, Time, Category, Hierarchy)",
+    "municipio": "Boa Vista",
+    "estado": "Roraima",
+    "data_criacao": "2026-02-03",
+    
+    "secoes": [
+      {
+        "id": "secao_1",
+        "titulo": "Identificação do Respondente",
+        "metodo_latch": "HIERARCHY",
+        "descricao": "Dados hierárquicos - informações básicas primeiro",
+        "icone": "👤",
+        "ordem": 1,
+        "perguntas": [
+          {
+            "id": "p1_1",
+            "pergunta": "Nome completo",
+            "tipo": "texto",
+            "obrigatorio": true,
+            "validacao": {
+              "min_caracteres": 3,
+              "max_caracteres": 100
+            }
+          },
+          {
+            "id": "p1_2",
+            "pergunta": "Idade",
+            "tipo": "numero",
+            "obrigatorio": false,
+            "validacao": {
+              "min": 10,
+              "max": 120
+            }
+          },
+          {
+            "id": "p1_3",
+            "pergunta": "E-mail",
+            "tipo": "email",
+            "obrigatorio": false,
+            "validacao": {
+              "formato": "email"
+            }
+          },
+          {
+            "id": "p1_4",
+            "pergunta": "Telefone/WhatsApp",
+            "tipo": "telefone",
+            "obrigatorio": false,
+            "placeholder": "(95) 99999-9999",
+            "validacao": {
+              "formato": "telefone_br"
+            }
+          },
+          {
+            "id": "p1_5",
+            "pergunta": "Você é usuário regular do transporte público?",
+            "tipo": "escolha_unica",
+            "obrigatorio": true,
+            "opcoes": [
+              {
+                "valor": "diario",
+                "texto": "Sim, uso diariamente"
+              },
+              {
+                "valor": "ocasional",
+                "texto": "Uso ocasionalmente (algumas vezes por semana)"
+              },
+              {
+                "valor": "raro",
+                "texto": "Uso raramente"
+              },
+              {
+                "valor": "nao_uso",
+                "texto": "Não uso o transporte público"
+              }
+            ]
+          },
+          {
+            "id": "p1_6",
+            "pergunta": "Principal motivo de uso do transporte público",
+            "tipo": "escolha_unica",
+            "obrigatorio": false,
+            "condicao_exibir": {
+              "campo": "p1_5",
+              "valor_diferente_de": "nao_uso"
+            },
+            "opcoes": [
+              {
+                "valor": "trabalho",
+                "texto": "Ir ao trabalho"
+              },
+              {
+                "valor": "estudo",
+                "texto": "Ir à escola/faculdade"
+              },
+              {
+                "valor": "saude",
+                "texto": "Atendimento de saúde"
+              },
+              {
+                "valor": "compras",
+                "texto": "Compras e serviços"
+              },
+              {
+                "valor": "lazer",
+                "texto": "Lazer e visitas"
+              },
+              {
+                "valor": "outro",
+                "texto": "Outro"
+              }
+            ]
+          }
+        ]
+      },
+      
+      {
+        "id": "secao_2",
+        "titulo": "Avaliação por Localização",
+        "metodo_latch": "LOCATION",
+        "descricao": "Organização geográfica - pontos de parada, rotas e terminal",
+        "icone": "📍",
+        "ordem": 2,
+        "contexto": {
+          "info": "O sistema possui dois pontos principais de parada no centro da cidade e um terminal físico único."
+        },
+        "perguntas": [
+          {
+            "id": "p2_1",
+            "pergunta": "Em qual bairro você mora?",
+            "tipo": "texto",
+            "obrigatorio": true,
+            "placeholder": "Ex: Centro, Caçari, Paraviana, Calungá...",
+            "sugestoes": [
+              "Centro",
+              "Caçari",
+              "Paraviana",
+              "13 de Setembro",
+              "Aparecida",
+              "Calungá",
+              "Cauamé",
+              "São Francisco",
+              "Mecejana",
+              "Pintolândia",
+              "São Vicente",
+              "Operário",
+              "Cambará",
+              "Silvio Leite",
+              "Nova Cidade",
+              "Jardim Caranã",
+              "União",
+              "Aeroporto",
+              "Industrial"
+            ]
+          },
+          {
+            "id": "p2_2",
+            "pergunta": "Qual é seu principal destino quando usa o ônibus?",
+            "tipo": "texto",
+            "obrigatorio": false,
+            "placeholder": "Ex: Centro, bairro específico, local de trabalho..."
+          },
+          {
+            "id": "p2_3",
+            "pergunta": "Avalie a localização dos dois pontos principais de parada no centro",
+            "tipo": "escala",
+            "obrigatorio": false,
+            "escala": {
+              "min": 1,
+              "max": 5,
+              "labels": {
+                "1": "Péssima - muito mal localizados",
+                "2": "Ruim - difícil acesso",
+                "3": "Regular - poderia ser melhor",
+                "4": "Boa - bem localizados",
+                "5": "Excelente - localização perfeita"
+              }
+            }
+          },
+          {
+            "id": "p2_4",
+            "pergunta": "A distância do seu bairro até os pontos de parada é adequada?",
+            "tipo": "escolha_unica",
+            "obrigatorio": false,
+            "opcoes": [
+              {
+                "valor": "muito_perto",
+                "texto": "Sim, muito próximo (menos de 5 minutos a pé)"
+              },
+              {
+                "valor": "perto",
+                "texto": "Relativamente perto (5-15 minutos a pé)"
+              },
+              {
+                "valor": "longe",
+                "texto": "Longe (15-30 minutos a pé)"
+              },
+              {
+                "valor": "muito_longe",
+                "texto": "Muito longe (mais de 30 minutos a pé)"
+              },
+              {
+                "valor": "preciso_onibus",
+                "texto": "Tão longe que preciso de outro transporte para chegar ao ponto"
+              }
+            ]
+          },
+          {
+            "id": "p2_5",
+            "pergunta": "Como você avalia a localização do terminal físico (ponto de atendimento único)?",
+            "tipo": "escolha_unica",
+            "obrigatorio": false,
+            "opcoes": [
+              {
+                "valor": "muito_acessivel",
+                "texto": "Muito acessível - fácil de chegar"
+              },
+              {
+                "valor": "acessivel",
+                "texto": "Acessível - consigo chegar sem grandes dificuldades"
+              },
+              {
+                "valor": "dificil",
+                "texto": "Difícil de acessar - longe da minha região"
+              },
+              {
+                "valor": "muito_dificil",
+                "texto": "Muito difícil - quase impossível ir até lá"
+              },
+              {
+                "valor": "nunca_fui",
+                "texto": "Nunca precisei ir ao terminal"
+              }
+            ]
+          },
+          {
+            "id": "p2_6",
+            "pergunta": "O fato de ter apenas UM terminal físico para atendimento prejudica você?",
+            "tipo": "escolha_unica",
+            "obrigatorio": false,
+            "opcoes": [
+              {
+                "valor": "muito",
+                "texto": "Sim, muito - é um grande problema para mim"
+              },
+              {
+                "valor": "moderadamente",
+                "texto": "Sim, moderadamente - causa inconvenientes"
+              },
+              {
+                "valor": "pouco",
+                "texto": "Pouco - consigo me adaptar"
+              },
+              {
+                "valor": "nao",
+                "texto": "Não me prejudica"
+              }
+            ]
+          },
+          {
+            "id": "p2_7",
+            "pergunta": "Sugira outros locais/bairros onde deveriam ter pontos de atendimento ou terminais",
+            "tipo": "texto_longo",
+            "obrigatorio": false,
+            "placeholder": "Descreva bairros, referências ou locais específicos...",
+            "validacao": {
+              "max_caracteres": 500
+            }
+          },
+          {
+            "id": "p2_8",
+            "pergunta": "Sugira novas rotas ou linhas de ônibus que deveriam existir",
+            "tipo": "texto_longo",
+            "obrigatorio": false,
+            "placeholder": "Ex: Linha direta do Caçari para o Aeroporto, linha que passe pelo Hospital Materno-Infantil...",
+            "validacao": {
+              "max_caracteres": 500
+            }
+          }
+        ]
+      },
+      
+      {
+        "id": "secao_3",
+        "titulo": "Problemas Identificados (A-Z)",
+        "metodo_latch": "ALPHABET",
+        "descricao": "Lista alfabética dos principais problemas do sistema",
+        "icone": "🔤",
+        "ordem": 3,
+        "perguntas": [
+          {
+            "id": "p3_1",
+            "pergunta": "Marque TODOS os problemas que você já enfrentou no sistema de transporte",
+            "tipo": "multipla_escolha",
+            "obrigatorio": false,
+            "opcoes": [
+              {
+                "valor": "acessibilidade",
+                "texto": "Acessibilidade inadequada (falta de rampas, elevadores, etc.)",
+                "categoria": "infraestrutura"
+              },
+              {
+                "valor": "atendimento",
+                "texto": "Atendimento ruim no terminal físico",
+                "categoria": "atendimento"
+              },
+              {
+                "valor": "atraso",
+                "texto": "Atrasos constantes dos ônibus",
+                "categoria": "operacional"
+              },
+              {
+                "valor": "cartao_invalidado",
+                "texto": "Cartão com crédito invalidado ou não reconhecido",
+                "categoria": "cartao"
+              },
+              {
+                "valor": "climatizacao",
+                "texto": "Climatização inadequada (muito quente ou ar-condicionado quebrado)",
+                "categoria": "conforto"
+              },
+              {
+                "valor": "demora_atendimento",
+                "texto": "Demora no atendimento presencial no terminal",
+                "categoria": "atendimento"
+              },
+              {
+                "valor": "distancia_terminal",
+                "texto": "Distância excessiva até o terminal físico",
+                "categoria": "localizacao"
+              },
+              {
+                "valor": "espera_prolongada",
+                "texto": "Espera muito longa nos pontos de parada",
+                "categoria": "operacional"
+              },
+              {
+                "valor": "falta_abrigo",
+                "texto": "Falta de abrigo/cobertura nos pontos de parada",
+                "categoria": "infraestrutura"
+              },
+              {
+                "valor": "falta_informacao",
+                "texto": "Falta de informação sobre rotas e horários",
+                "categoria": "informacao"
+              },
+              {
+                "valor": "falta_onibus",
+                "texto": "Falta de ônibus em determinados horários",
+                "categoria": "operacional"
+              },
+              {
+                "valor": "higiene",
+                "texto": "Higiene e limpeza precárias dos veículos",
+                "categoria": "conforto"
+              },
+              {
+                "valor": "horarios_irregulares",
+                "texto": "Horários irregulares ou não cumpridos",
+                "categoria": "operacional"
+              },
+              {
+                "valor": "inseguranca",
+                "texto": "Insegurança (roubos, assédio, etc.)",
+                "categoria": "seguranca"
+              },
+              {
+                "valor": "lotacao",
+                "texto": "Lotação excessiva dos ônibus",
+                "categoria": "conforto"
+              },
+              {
+                "valor": "motoristas",
+                "texto": "Motoristas mal educados ou dirigem perigosamente",
+                "categoria": "atendimento"
+              },
+              {
+                "valor": "onibus_nao_para",
+                "texto": "Ônibus não para mesmo fazendo sinal",
+                "categoria": "operacional"
+              },
+              {
+                "valor": "poucas_linhas",
+                "texto": "Poucas opções de linhas/rotas disponíveis",
+                "categoria": "rede"
+              },
+              {
+                "valor": "preco",
+                "texto": "Preço da passagem muito alto",
+                "categoria": "tarifario"
+              },
+              {
+                "valor": "quebra_onibus",
+                "texto": "Quebra frequente dos ônibus durante o trajeto",
+                "categoria": "manutencao"
+              },
+              {
+                "valor": "recarga_whatsapp",
+                "texto": "Problemas com recarga de crédito pelo WhatsApp",
+                "categoria": "cartao"
+              },
+              {
+                "valor": "renovacao_presencial",
+                "texto": "Renovação de cartão somente presencial no terminal",
+                "categoria": "cartao"
+              },
+              {
+                "valor": "superlotacao_terminal",
+                "texto": "Superlotação e filas grandes no terminal",
+                "categoria": "atendimento"
+              },
+              {
+                "valor": "tarifa_unica",
+                "texto": "Tarifa única inadequada (sem integração ou desconto para múltiplas viagens)",
+                "categoria": "tarifario"
+              },
+              {
+                "valor": "veiculos_velhos",
+                "texto": "Veículos muito velhos e em más condições",
+                "categoria": "manutencao"
+              }
+            ]
+          },
+          {
+            "id": "p3_2",
+            "pergunta": "Qual desses problemas é o MAIS GRAVE para você?",
+            "tipo": "escolha_unica",
+            "obrigatorio": false,
+            "condicao_exibir": {
+              "campo": "p3_1",
+              "tem_resposta": true
+            },
+            "opcoes_dinamicas": "copiar_de_p3_1"
+          },
+          {
+            "id": "p3_3",
+            "pergunta": "Descreva outros problemas não listados acima",
+            "tipo": "texto_longo",
+            "obrigatorio": false,
+            "placeholder": "Descreva detalhadamente outros problemas que você enfrenta...",
+            "validacao": {
+              "max_caracteres": 1000
+            }
+          },
+          {
+            "id": "p3_4",
+            "pergunta": "Com que frequência você enfrenta problemas no transporte público?",
+            "tipo": "escolha_unica",
+            "obrigatorio": false,
+            "opcoes": [
+              {
+                "valor": "sempre",
+                "texto": "Sempre - toda vez que uso"
+              },
+              {
+                "valor": "frequentemente",
+                "texto": "Frequentemente - na maioria das vezes"
+              },
+              {
+                "valor": "as_vezes",
+                "texto": "Às vezes - ocasionalmente"
+              },
+              {
+                "valor": "raramente",
+                "texto": "Raramente"
+              },
+              {
+                "valor": "nunca",
+                "texto": "Nunca tive problemas"
+              }
+            ]
+          }
+        ]
+      },
+      
+      {
+        "id": "secao_4",
+        "titulo": "Avaliação Temporal",
+        "metodo_latch": "TIME",
+        "descricao": "Frequência, horários, pontualidade e duração",
+        "icone": "⏰",
+        "ordem": 4,
+        "perguntas": [
+          {
+            "id": "p4_1",
+            "pergunta": "Com que frequência você utiliza o transporte público?",
+            "tipo": "escolha_unica",
+            "obrigatorio": false,
+            "opcoes": [
+              {
+                "valor": "todos_dias",
+                "texto": "Todos os dias (7 vezes por semana)"
+              },
+              {
+                "valor": "dias_uteis",
+                "texto": "Dias úteis (5-6 vezes por semana)"
+              },
+              {
+                "valor": "varias_vezes",
+                "texto": "Várias vezes por semana (3-4 vezes)"
+              },
+              {
+                "valor": "poucas_vezes",
+                "texto": "Poucas vezes por semana (1-2 vezes)"
+              },
+              {
+                "valor": "ocasional",
+                "texto": "Ocasionalmente (menos de 1 vez por semana)"
+              },
+              {
+                "valor": "raramente",
+                "texto": "Raramente (menos de 1 vez por mês)"
+              }
+            ]
+          },
+          {
+            "id": "p4_2",
+            "pergunta": "Em quais períodos do dia você MAIS utiliza o transporte? (marque todos que se aplicam)",
+            "tipo": "multipla_escolha",
+            "obrigatorio": false,
+            "opcoes": [
+              {
+                "valor": "madrugada",
+                "texto": "Madrugada (0h às 6h)",
+                "horario": "00:00-06:00"
+              },
+              {
+                "valor": "manha_cedo",
+                "texto": "Manhã cedo (6h às 9h)",
+                "horario": "06:00-09:00"
+              },
+              {
+                "valor": "manha_tarde",
+                "texto": "Fim da manhã (9h às 12h)",
+                "horario": "09:00-12:00"
+              },
+              {
+                "valor": "almoco",
+                "texto": "Horário de almoço (12h às 14h)",
+                "horario": "12:00-14:00"
+              },
+              {
+                "valor": "tarde",
+                "texto": "Tarde (14h às 18h)",
+                "horario": "14:00-18:00"
+              },
+              {
+                "valor": "noite_inicio",
+                "texto": "Início da noite (18h às 21h)",
+                "horario": "18:00-21:00"
+              },
+              {
+                "valor": "noite_tarde",
+                "texto": "Noite (21h às 0h)",
+                "horario": "21:00-00:00"
+              }
+            ]
+          },
+          {
+            "id": "p4_3",
+            "pergunta": "Quanto tempo você geralmente ESPERA no ponto de parada?",
+            "tipo": "escolha_unica",
+            "obrigatorio": false,
+            "opcoes": [
+              {
+                "valor": "0-5",
+                "texto": "0 a 5 minutos",
+                "minutos": 5
+              },
+              {
+                "valor": "5-10",
+                "texto": "5 a 10 minutos",
+                "minutos": 10
+              },
+              {
+                "valor": "10-15",
+                "texto": "10 a 15 minutos",
+                "minutos": 15
+              },
+              {
+                "valor": "15-20",
+                "texto": "15 a 20 minutos",
+                "minutos": 20
+              },
+              {
+                "valor": "20-30",
+                "texto": "20 a 30 minutos",
+                "minutos": 30
+              },
+              {
+                "valor": "30-45",
+                "texto": "30 a 45 minutos",
+                "minutos": 45
+              },
+              {
+                "valor": "45-60",
+                "texto": "45 minutos a 1 hora",
+                "minutos": 60
+              },
+              {
+                "valor": "60+",
+                "texto": "Mais de 1 hora",
+                "minutos": 90
+              }
+            ]
+          },
+          {
+            "id": "p4_4",
+            "pergunta": "Quanto tempo dura sua viagem em média (do ponto inicial ao destino)?",
+            "tipo": "escolha_unica",
+            "obrigatorio": false,
+            "opcoes": [
+              {
+                "valor": "0-15",
+                "texto": "Até 15 minutos",
+                "minutos": 15
+              },
+              {
+                "valor": "15-30",
+                "texto": "15 a 30 minutos",
+                "minutos": 30
+              },
+              {
+                "valor": "30-45",
+                "texto": "30 a 45 minutos",
+                "minutos": 45
+              },
+              {
+                "valor": "45-60",
+                "texto": "45 minutos a 1 hora",
+                "minutos": 60
+              },
+              {
+                "valor": "60-90",
+                "texto": "1 hora a 1h30",
+                "minutos": 90
+              },
+              {
+                "valor": "90+",
+                "texto": "Mais de 1h30",
+                "minutos": 120
+              }
+            ]
+          },
+          {
+            "id": "p4_5",
+            "pergunta": "Avalie a PONTUALIDADE dos ônibus (chegam no horário previsto?)",
+            "tipo": "escala",
+            "obrigatorio": false,
+            "escala": {
+              "min": 1,
+              "max": 5,
+              "labels": {
+                "1": "Péssima - nunca chegam no horário",
+                "2": "Ruim - raramente pontuais",
+                "3": "Regular - às vezes pontuais",
+                "4": "Boa - geralmente pontuais",
+                "5": "Excelente - sempre pontuais"
+              }
+            }
+          },
+          {
+            "id": "p4_6",
+            "pergunta": "Avalie a FREQUÊNCIA dos ônibus (intervalo entre um ônibus e outro)",
+            "tipo": "escala",
+            "obrigatorio": false,
+            "escala": {
+              "min": 1,
+              "max": 5,
+              "labels": {
+                "1": "Péssima - intervalo muito grande",
+                "2": "Ruim - demora muito",
+                "3": "Regular - poderia ser melhor",
+                "4": "Boa - intervalo adequado",
+                "5": "Excelente - passam frequentemente"
+              }
+            }
+          },
+          {
+            "id": "p4_7",
+            "pergunta": "Há horários específicos em que você NÃO consegue usar o transporte por falta de opções?",
+            "tipo": "escolha_unica",
+            "obrigatorio": false,
+            "opcoes": [
+              {
+                "valor": "sim_madrugada",
+                "texto": "Sim, na madrugada"
+              },
+              {
+                "valor": "sim_noite",
+                "texto": "Sim, à noite"
+              },
+              {
+                "valor": "sim_fds",
+                "texto": "Sim, aos finais de semana"
+              },
+              {
+                "valor": "sim_feriados",
+                "texto": "Sim, em feriados"
+              },
+              {
+                "valor": "sim_varios",
+                "texto": "Sim, em vários horários/períodos"
+              },
+              {
+                "valor": "nao",
+                "texto": "Não, sempre há opções"
+              }
+            ]
+          },
+          {
+            "id": "p4_8",
+            "pergunta": "Há quanto tempo você utiliza o sistema de transporte público de Boa Vista?",
+            "tipo": "escolha_unica",
+            "obrigatorio": false,
+            "opcoes": [
+              {
+                "valor": "menos_6m",
+                "texto": "Menos de 6 meses"
+              },
+              {
+                "valor": "6m_1a",
+                "texto": "6 meses a 1 ano"
+              },
+              {
+                "valor": "1a_3a",
+                "texto": "1 a 3 anos"
+              },
+              {
+                "valor": "3a_5a",
+                "texto": "3 a 5 anos"
+              },
+              {
+                "valor": "5a_10a",
+                "texto": "5 a 10 anos"
+              },
+              {
+                "valor": "mais_10a",
+                "texto": "Mais de 10 anos"
+              }
+            ]
+          }
+        ]
+      },
+      
+      {
+        "id": "secao_5",
+        "titulo": "Avaliação por Categoria de Serviço",
+        "metodo_latch": "CATEGORY",
+        "descricao": "Diferentes aspectos e serviços do sistema",
+        "icone": "📋",
+        "ordem": 5,
+        "subcategorias": [
+          {
+            "id": "cat_5_1",
+            "titulo": "Sistema de Recarga - WhatsApp",
+            "icone": "💬",
+            "contexto": "Atualmente existe recarga via chatbot no WhatsApp",
+            "perguntas": [
+              {
+                "id": "p5_1_1",
+                "pergunta": "Você já utilizou o sistema de recarga pelo WhatsApp?",
+                "tipo": "escolha_unica",
+                "obrigatorio": false,
+                "opcoes": [
+                  {
+                    "valor": "sim_sempre",
+                    "texto": "Sim, uso sempre"
+                  },
+                  {
+                    "valor": "sim_as_vezes",
+                    "texto": "Sim, uso às vezes"
+                  },
+                  {
+                    "valor": "sim_uma_vez",
+                    "texto": "Sim, usei poucas vezes"
+                  },
+                  {
+                    "valor": "nao_mas_conheco",
+                    "texto": "Não, mas conheço o serviço"
+                  },
+                  {
+                    "valor": "nao_conheco",
+                    "texto": "Não, não conhecia este serviço"
+                  }
+                ]
+              },
+              {
+                "id": "p5_1_2",
+                "pergunta": "Avalie o sistema de recarga pelo WhatsApp",
+                "tipo": "escala",
+                "obrigatorio": false,
+                "condicao_exibir": {
+                  "campo": "p5_1_1",
+                  "valores": ["sim_sempre", "sim_as_vezes", "sim_uma_vez"]
+                },
+                "escala": {
+                  "min": 1,
+                  "max": 5,
+                  "labels": {
+                    "1": "Péssimo - não funciona bem",
+                    "2": "Ruim - muitos problemas",
+                    "3": "Regular - funciona mas tem falhas",
+                    "4": "Bom - funciona bem na maioria das vezes",
+                    "5": "Excelente - muito prático e eficiente"
+                  }
+                }
+              },
+              {
+                "id": "p5_1_3",
+                "pergunta": "Quais problemas você enfrentou com a recarga pelo WhatsApp? (marque todos)",
+                "tipo": "multipla_escolha",
+                "obrigatorio": false,
+                "condicao_exibir": {
+                  "campo": "p5_1_1",
+                  "valores": ["sim_sempre", "sim_as_vezes", "sim_uma_vez"]
+                },
+                "opcoes": [
+                  {
+                    "valor": "demora_confirmacao",
+                    "texto": "Demora para confirmação do crédito"
+                  },
+                  {
+                    "valor": "credito_nao_caiu",
+                    "texto": "Crédito não apareceu no cartão após pagamento"
+                  },
+                  {
+                    "valor": "chatbot_nao_entende",
+                    "texto": "Chatbot não entende as solicitações"
+                  },
+                  {
+                    "valor": "pagamento_falha",
+                    "texto": "Falha no processamento do pagamento"
+                  },
+                  {
+                    "valor": "sem_suporte",
+                    "texto": "Falta de suporte quando há problemas"
+                  },
+                  {
+                    "valor": "interface_confusa",
+                    "texto": "Interface confusa/difícil de usar"
+                  },
+                  {
+                    "valor": "indisponibilidade",
+                    "texto": "Sistema fora do ar/indisponível"
+                  },
+                  {
+                    "valor": "nenhum",
+                    "texto": "Não tive problemas"
+                  }
+                ]
+              },
+              {
+                "id": "p5_1_4",
+                "pergunta": "Descreva detalhadamente os problemas com recarga pelo WhatsApp",
+                "tipo": "texto_longo",
+                "obrigatorio": false,
+                "condicao_exibir": {
+                  "campo": "p5_1_3",
+                  "valor_diferente_de": "nenhum"
+                },
+                "placeholder": "Descreva sua experiência e os problemas encontrados...",
+                "validacao": {
+                  "max_caracteres": 500
+                }
+              }
+            ]
+          },
+          
+          {
+            "id": "cat_5_2",
+            "titulo": "Sistema de Cartão - Terminal Físico",
+            "icone": "💳",
+            "contexto": "Renovação e serviços presenciais disponíveis apenas no terminal único",
+            "perguntas": [
+              {
+                "id": "p5_2_1",
+                "pergunta": "Você já precisou ir ao terminal físico para serviços relacionados ao cartão?",
+                "tipo": "escolha_unica",
+                "obrigatorio": false,
+                "opcoes": [
+                  {
+                    "valor": "sim_varias",
+                    "texto": "Sim, várias vezes"
+                  },
+                  {
+                    "valor": "sim_poucas",
+                    "texto": "Sim, poucas vezes"
+                  },
+                  {
+                    "valor": "sim_uma",
+                    "texto": "Sim, apenas uma vez"
+                  },
+                  {
+                    "valor": "nao",
+                    "texto": "Não, nunca precisei ir"
+                  }
+                ]
+              },
+              {
+                "id": "p5_2_2",
+                "pergunta": "Avalie o atendimento presencial no terminal físico",
+                "tipo": "escala",
+                "obrigatorio": false,
+                "condicao_exibir": {
+                  "campo": "p5_2_1",
+                  "valores": ["sim_varias", "sim_poucas", "sim_uma"]
+                },
+                "escala": {
+                  "min": 1,
+                  "max": 5,
+                  "labels": {
+                    "1": "Péssimo",
+                    "2": "Ruim",
+                    "3": "Regular",
+                    "4": "Bom",
+                    "5": "Excelente"
+                  }
+                }
+              },
+              {
+                "id": "p5_2_3",
+                "pergunta": "Você já teve problemas com CRÉDITO INVALIDADO no cartão?",
+                "tipo": "escolha_unica",
+                "obrigatorio": false,
+                "opcoes": [
+                  {
+                    "valor": "sim_frequente",
+                    "texto": "Sim, frequentemente - é um problema recorrente"
+                  },
+                  {
+                    "valor": "sim_varias",
+                    "texto": "Sim, já aconteceu várias vezes"
+                  },
+                  {
+                    "valor": "sim_poucas",
+                    "texto": "Sim, poucas vezes"
+                  },
+                  {
+                    "valor": "sim_uma",
+                    "texto": "Sim, aconteceu uma vez"
+                  },
+                  {
+                    "valor": "nao",
+                    "texto": "Não, nunca tive este problema"
+                  }
+                ]
+              },
+              {
+                "id": "p5_2_4",
+                "pergunta": "Quando teve crédito invalidado, como resolveu o problema?",
+                "tipo": "multipla_escolha",
+                "obrigatorio": false,
+                "condicao_exibir": {
+                  "campo": "p5_2_3",
+                  "valores": ["sim_frequente", "sim_varias", "sim_poucas", "sim_uma"]
+                },
+                "opcoes": [
+                  {
+                    "valor": "foi_terminal",
+                    "texto": "Fui ao terminal físico"
+                  },
+                  {
+                    "valor": "whatsapp",
+                    "texto": "Resolvi pelo WhatsApp"
+                  },
+                  {
+                    "valor": "esperei",
+                    "texto": "Esperei resolver sozinho"
+                  },
+                  {
+                    "valor": "perdeu_credito",
+                    "texto": "Perdi o crédito, não consegui resolver"
+                  },
+                  {
+                    "valor": "comprou_novo",
+                    "texto": "Tive que comprar novo cartão"
+                  },
+                  {
+                    "valor": "nao_resolveu",
+                    "texto": "Ainda não consegui resolver"
+                  }
+                ]
+              },
+              {
+                "id": "p5_2_5",
+                "pergunta": "O fato de a RENOVAÇÃO do cartão ser apenas PRESENCIAL no terminal é um problema para você?",
+                "tipo": "escala",
+                "obrigatorio": false,
+                "escala": {
+                  "min": 1,
+                  "max": 5,
+                  "labels": {
+                    "1": "Não é problema - consigo ir facilmente",
+                    "2": "Pequeno inconveniente",
+                    "3": "Problema moderado",
+                    "4": "Grande problema - muito difícil ir até lá",
+                    "5": "Problema gravíssimo - quase impossível"
+                  }
+                }
+              },
+              {
+                "id": "p5_2_6",
+                "pergunta": "Você gostaria de poder renovar o cartão de outras formas? (marque todas)",
+                "tipo": "multipla_escolha",
+                "obrigatorio": false,
+                "opcoes": [
+                  {
+                    "valor": "online",
+                    "texto": "Sim, por um site/aplicativo"
+                  },
+                  {
+                    "valor": "whatsapp",
+                    "texto": "Sim, pelo WhatsApp"
+                  },
+                  {
+                    "valor": "outros_terminais",
+                    "texto": "Sim, em outros terminais/pontos de atendimento"
+                  },
+                  {
+                    "valor": "lotéricas",
+                    "texto": "Sim, em lotéricas ou correspondentes bancários"
+                  },
+                  {
+                    "valor": "correio",
+                    "texto": "Sim, receber pelos Correios"
+                  },
+                  {
+                    "valor": "nao",
+                    "texto": "Não, está bom como está"
+                  }
+                ]
+              },
+              {
+                "id": "p5_2_7",
+                "pergunta": "Descreva sua experiência com problemas no sistema de cartão",
+                "tipo": "texto_longo",
+                "obrigatorio": false,
+                "placeholder": "Conte sobre problemas de crédito invalidado, dificuldades para renovar, etc...",
+                "validacao": {
+                  "max_caracteres": 500
+                }
+              }
+            ]
+          },
+          
+          {
+            "id": "cat_5_3",
+            "titulo": "Informações e Visualização de Rotas",
+            "icone": "🗺️",
+            "contexto": "O sistema atualmente NÃO possui ferramenta de visualização de rotas",
+            "perguntas": [
+              {
+                "id": "p5_3_1",
+                "pergunta": "A falta de um sistema de visualização de rotas (app ou site) prejudica seu uso do transporte?",
+                "tipo": "escala",
+                "obrigatorio": false,
+                "escala": {
+                  "min": 1,
+                  "max": 5,
+                  "labels": {
+                    "1": "Não prejudica - já conheço todas as rotas",
+                    "2": "Prejudica pouco - consigo me virar",
+                    "3": "Prejudica moderadamente",
+                    "4": "Prejudica muito - dificulta bastante",
+                    "5": "Prejudica demais - é essencial ter isso"
+                  }
+                }
+              },
+              {
+                "id": "p5_3_2",
+                "pergunta": "Como você obtém informações sobre rotas e horários atualmente?",
+                "tipo": "multipla_escolha",
+                "obrigatorio": false,
+                "opcoes": [
+                  {
+                    "valor": "experiencia",
+                    "texto": "Por experiência própria (tentativa e erro)"
+                  },
+                  {
+                    "valor": "outras_pessoas",
+                    "texto": "Perguntando para outras pessoas"
+                  },
+                  {
+                    "valor": "motoristas",
+                    "texto": "Perguntando aos motoristas/cobradores"
+                  },
+                  {
+                    "valor": "terminal",
+                    "texto": "Indo ao terminal físico"
+                  },
+                  {
+                    "valor": "grupos_redes",
+                    "texto": "Grupos em redes sociais"
+                  },
+                  {
+                    "valor": "whatsapp",
+                    "texto": "WhatsApp da empresa"
+                  },
+                  {
+                    "valor": "nao_obtenho",
+                    "texto": "Não consigo obter essas informações"
+                  }
+                ]
+              },
+              {
+                "id": "p5_3_3",
+                "pergunta": "Quais recursos você gostaria em um sistema de informações? (marque todos)",
+                "tipo": "multipla_escolha",
+                "obrigatorio": false,
+                "opcoes": [
+                  {
+                    "valor": "mapa_rotas",
+                    "texto": "Mapa com todas as rotas"
+                  },
+                  {
+                    "valor": "horarios",
+                    "texto": "Tabela de horários completa"
+                  },
+                  {
+                    "valor": "tempo_real",
+                    "texto": "Localização dos ônibus em tempo real"
+                  },
+                  {
+                    "valor": "previsao_chegada",
+                    "texto": "Previsão de chegada no ponto"
+                  },
+                  {
+                    "valor": "planejador_viagem",
+                    "texto": "Planejador de viagem (me diz qual ônibus pegar)"
+                  },
+                  {
+                    "valor": "alertas",
+                    "texto": "Alertas sobre atrasos ou mudanças"
+                  },
+                  {
+                    "valor": "pontos_proximos",
+                    "texto": "Pontos de parada mais próximos de mim"
+                  },
+                  {
+                    "valor": "recarga_app",
+                    "texto": "Recarga de crédito pelo app"
+                  },
+                  {
+                    "valor": "historico",
+                    "texto": "Histórico de viagens e gastos"
+                  }
+                ]
+              },
+              {
+                "id": "p5_3_4",
+                "pergunta": "Você usaria um aplicativo oficial de transporte público se existisse?",
+                "tipo": "escolha_unica",
+                "obrigatorio": false,
+                "opcoes": [
+                  {
+                    "valor": "sim_sempre",
+                    "texto": "Sim, usaria sempre"
+                  },
+                  {
+                    "valor": "sim_provavelmente",
+                    "texto": "Sim, provavelmente usaria"
+                  },
+                  {
+                    "valor": "talvez",
+                    "texto": "Talvez, dependendo dos recursos"
+                  },
+                  {
+                    "valor": "provavelmente_nao",
+                    "texto": "Provavelmente não"
+                  },
+                  {
+                    "valor": "nao",
+                    "texto": "Não, prefiro outras formas"
+                  }
+                ]
+              }
+            ]
+          },
+          
+          {
+            "id": "cat_5_4",
+            "titulo": "Rede de Ônibus e Cobertura",
+            "icone": "🚌",
+            "contexto": "A rede não é vasta, com opções reduzidas para os usuários",
+            "perguntas": [
+              {
+                "id": "p5_4_1",
+                "pergunta": "Avalie a QUANTIDADE de linhas/rotas disponíveis",
+                "tipo": "escala",
+                "obrigatorio": false,
+                "escala": {
+                  "min": 1,
+                  "max": 5,
+                  "labels": {
+                    "1": "Muito insuficiente - precisa muito mais linhas",
+                    "2": "Insuficiente - poucas opções",
+                    "3": "Razoável - atende o básico",
+                    "4": "Boa - boas opções disponíveis",
+                    "5": "Excelente - muitas opções"
+                  }
+                }
+              },
+              {
+                "id": "p5_4_2",
+                "pergunta": "Avalie a COBERTURA geográfica (bairros atendidos)",
+                "tipo": "escala",
+                "obrigatorio": false,
+                "escala": {
+                  "min": 1,
+                  "max": 5,
+                  "labels": {
+                    "1": "Péssima - muitos bairros sem atendimento",
+                    "2": "Ruim - cobertura limitada",
+                    "3": "Regular - cobre o essencial",
+                    "4": "Boa - boa cobertura",
+                    "5": "Excelente - atende toda a cidade"
+                  }
+                }
+              },
+              {
+                "id": "p5_4_3",
+                "pergunta": "Seu bairro é bem atendido por linhas de ônibus?",
+                "tipo": "escolha_unica",
+                "obrigatorio": false,
+                "opcoes": [
+                  {
+                    "valor": "sim_varias",
+                    "texto": "Sim, várias linhas passam aqui"
+                  },
+                  {
+                    "valor": "sim_poucas",
+                    "texto": "Sim, mas poucas opções"
+                  },
+                  {
+                    "valor": "apenas_uma",
+                    "texto": "Apenas uma linha atende"
+                  },
+                  {
+                    "valor": "nao_direto",
+                    "texto": "Não diretamente, preciso caminhar até outro lugar"
+                  },
+                  {
+                    "valor": "nao",
+                    "texto": "Não, meu bairro não é atendido"
+                  }
+                ]
+              },
+              {
+                "id": "p5_4_4",
+                "pergunta": "Existe algum local importante para você que NÃO tem linha de ônibus direta?",
+                "tipo": "texto_longo",
+                "obrigatorio": false,
+                "placeholder": "Ex: Hospital, universidade, local de trabalho, shopping...",
+                "validacao": {
+                  "max_caracteres": 300
+                }
+              },
+              {
+                "id": "p5_4_5",
+                "pergunta": "Qual tipo de linha você mais sente falta? (marque até 3)",
+                "tipo": "multipla_escolha",
+                "obrigatorio": false,
+                "max_selecoes": 3,
+                "opcoes": [
+                  {
+                    "valor": "circular",
+                    "texto": "Linhas circulares (que conectam vários bairros)"
+                  },
+                  {
+                    "valor": "expressas",
+                    "texto": "Linhas expressas (mais rápidas, menos paradas)"
+                  },
+                  {
+                    "valor": "noturnas",
+                    "texto": "Linhas noturnas"
+                  },
+                  {
+                    "valor": "fds",
+                    "texto": "Mais linhas aos finais de semana"
+                  },
+                  {
+                    "valor": "intermunicipais",
+                    "texto": "Linhas intermunicipais (para cidades vizinhas)"
+                  },
+                  {
+                    "valor": "hospitais",
+                    "texto": "Linhas diretas para hospitais"
+                  },
+                  {
+                    "valor": "universidades",
+                    "texto": "Linhas para universidades/escolas"
+                  },
+                  {
+                    "valor": "aeroporto",
+                    "texto": "Linha para o aeroporto"
+                  },
+                  {
+                    "valor": "rodoviaria",
+                    "texto": "Mais linhas para a rodoviária"
+                  },
+                  {
+                    "valor": "periferia",
+                    "texto": "Mais linhas para bairros periféricos"
+                  }
+                ]
+              },
+              {
+                "id": "p5_4_6",
+                "pergunta": "Você já deixou de ir a algum lugar por falta de linha de ônibus adequada?",
+                "tipo": "escolha_unica",
+                "obrigatorio": false,
+                "opcoes": [
+                  {
+                    "valor": "sim_frequente",
+                    "texto": "Sim, frequentemente"
+                  },
+                  {
+                    "valor": "sim_as_vezes",
+                    "texto": "Sim, às vezes"
+                  },
+                  {
+                    "valor": "sim_poucas",
+                    "texto": "Sim, poucas vezes"
+                  },
+                  {
+                    "valor": "nao",
+                    "texto": "Não"
+                  }
+                ]
+              }
+            ]
+          },
+          
+          {
+            "id": "cat_5_5",
+            "titulo": "Conforto e Condições dos Veículos",
+            "icone": "🪑",
+            "perguntas": [
+              {
+                "id": "p5_5_1",
+                "pergunta": "Avalie o CONFORTO geral dos ônibus",
+                "tipo": "escala",
+                "obrigatorio": false,
+                "escala": {
+                  "min": 1,
+                  "max": 5,
+                  "labels": {
+                    "1": "Péssimo - muito desconfortável",
+                    "2": "Ruim - desconfortável",
+                    "3": "Regular - aceitável",
+                    "4": "Bom - confortável",
+                    "5": "Excelente - muito confortável"
+                  }
+                }
+              },
+              {
+                "id": "p5_5_2",
+                "pergunta": "Avalie a LIMPEZA e HIGIENE dos ônibus",
+                "tipo": "escala",
+                "obrigatorio": false,
+                "escala": {
+                  "min": 1,
+                  "max": 5,
+                  "labels": {
+                    "1": "Péssima - muito sujos",
+                    "2": "Ruim - sujos",
+                    "3": "Regular - nem limpo nem sujo",
+                    "4": "Boa - limpos",
+                    "5": "Excelente - muito limpos"
+                  }
+                }
+              },
+              {
+                "id": "p5_5_3",
+                "pergunta": "Avalie o ESTADO de CONSERVAÇÃO dos veículos",
+                "tipo": "escala",
+                "obrigatorio": false,
+                "escala": {
+                  "min": 1,
+                  "max": 5,
+                  "labels": {
+                    "1": "Péssimo - veículos muito velhos/quebrados",
+                    "2": "Ruim - precisam de manutenção",
+                    "3": "Regular - funcionam mas estão gastos",
+                    "4": "Bom - bem conservados",
+                    "5": "Excelente - veículos novos/ótimo estado"
+                  }
+                }
+              },
+              {
+                "id": "p5_5_4",
+                "pergunta": "Avalie a CLIMATIZAÇÃO (ar-condicionado, ventilação)",
+                "tipo": "escala",
+                "obrigatorio": false,
+                "escala": {
+                  "min": 1,
+                  "max": 5,
+                  "labels": {
+                    "1": "Péssima - muito quente/ar não funciona",
+                    "2": "Ruim - inadequada",
+                    "3": "Regular - funciona às vezes",
+                    "4": "Boa - climatização adequada",
+                    "5": "Excelente - sempre confortável"
+                  }
+                }
+              },
+              {
+                "id": "p5_5_5",
+                "pergunta": "Avalie a ACESSIBILIDADE dos ônibus (rampas, espaços para cadeirantes, etc.)",
+                "tipo": "escala",
+                "obrigatorio": false,
+                "escala": {
+                  "min": 1,
+                  "max": 5,
+                  "labels": {
+                    "1": "Péssima - sem acessibilidade",
+                    "2": "Ruim - acessibilidade precária",
+                    "3": "Regular - tem mas não funciona bem",
+                    "4": "Boa - acessível",
+                    "5": "Excelente - totalmente acessível"
+                  },
+                  "opcao_adicional": {
+                    "valor": "na",
+                    "texto": "N/A - Não necessito/observei"
+                  }
+                }
+              },
+              {
+                "id": "p5_5_6",
+                "pergunta": "Quais melhorias você gostaria nos veículos? (marque até 5)",
+                "tipo": "multipla_escolha",
+                "obrigatorio": false,
+                "max_selecoes": 5,
+                "opcoes": [
+                  {
+                    "valor": "ar_condicionado",
+                    "texto": "Melhor ar-condicionado"
+                  },
+                  {
+                    "valor": "assentos",
+                    "texto": "Assentos mais confortáveis"
+                  },
+                  {
+                    "valor": "mais_assentos",
+                    "texto": "Mais assentos disponíveis"
+                  },
+                  {
+                    "valor": "limpeza",
+                    "texto": "Mais limpeza e higiene"
+                  },
+                  {
+                    "valor": "wifi",
+                    "texto": "Wi-Fi gratuito"
+                  },
+                  {
+                    "valor": "usb",
+                    "texto": "Tomadas USB para carregar celular"
+                  },
+                  {
+                    "valor": "cameras",
+                    "texto": "Mais câmeras de segurança"
+                  },
+                  {
+                    "valor": "informacao_bordo",
+                    "texto": "Painéis informativos (próxima parada, etc.)"
+                  },
+                  {
+                    "valor": "acessibilidade",
+                    "texto": "Melhor acessibilidade"
+                  },
+                  {
+                    "valor": "manutencao",
+                    "texto": "Melhor manutenção geral"
+                  },
+                  {
+                    "valor": "onibus_novos",
+                    "texto": "Ônibus mais novos"
+                  },
+                  {
+                    "valor": "nenhuma",
+                    "texto": "Está bom como está"
+                  }
+                ]
+              }
+            ]
+          },
+          
+          {
+            "id": "cat_5_6",
+            "titulo": "Atendimento e Conduta",
+            "icone": "🤝",
+            "perguntas": [
+              {
+                "id": "p5_6_1",
+                "pergunta": "Avalie a CONDUTA dos MOTORISTAS",
+                "tipo": "escala",
+                "obrigatorio": false,
+                "escala": {
+                  "min": 1,
+                  "max": 5,
+                  "labels": {
+                    "1": "Péssima - muito ruins",
+                    "2": "Ruim - deixa a desejar",
+                    "3": "Regular - nem boa nem ruim",
+                    "4": "Boa - educados e profissionais",
+                    "5": "Excelente - muito educados e atenciosos"
+                  }
+                }
+              },
+              {
+                "id": "p5_6_2",
+                "pergunta": "Avalie a DIREÇÃO dos motoristas (segurança ao dirigir)",
+                "tipo": "escala",
+                "obrigatorio": false,
+                "escala": {
+                  "min": 1,
+                  "max": 5,
+                  "labels": {
+                    "1": "Péssima - dirigem de forma perigosa",
+                    "2": "Ruim - insegura",
+                    "3": "Regular - aceitável",
+                    "4": "Boa - dirigem com segurança",
+                    "5": "Excelente - muito seguros"
+                  }
+                }
+              },
+              {
+                "id": "p5_6_3",
+                "pergunta": "Avalie o ATENDIMENTO dos COBRADORES (quando há)",
+                "tipo": "escala",
+                "obrigatorio": false,
+                "escala": {
+                  "min": 1,
+                  "max": 5,
+                  "labels": {
+                    "1": "Péssimo",
+                    "2": "Ruim",
+                    "3": "Regular",
+                    "4": "Bom",
+                    "5": "Excelente"
+                  },
+                  "opcao_adicional": {
+                    "valor": "na",
+                    "texto": "N/A - Não há cobradores"
+                  }
+                }
+              }
+            ]
+          },
+          
+          {
+            "id": "cat_5_7",
+            "titulo": "Segurança",
+            "icone": "🛡️",
+            "perguntas": [
+              {
+                "id": "p5_7_1",
+                "pergunta": "Você se sente SEGURO usando o transporte público?",
+                "tipo": "escala",
+                "obrigatorio": false,
+                "escala": {
+                  "min": 1,
+                  "max": 5,
+                  "labels": {
+                    "1": "Muito inseguro - tenho muito medo",
+                    "2": "Inseguro - não me sinto seguro",
+                    "3": "Neutro - nem seguro nem inseguro",
+                    "4": "Seguro - me sinto seguro",
+                    "5": "Muito seguro - totalmente tranquilo"
+                  }
+                }
+              },
+              {
+                "id": "p5_7_2",
+                "pergunta": "Você já foi vítima ou presenciou algum crime no transporte? (marque todos)",
+                "tipo": "multipla_escolha",
+                "obrigatorio": false,
+                "opcoes": [
+                  {
+                    "valor": "roubo_assalto",
+                    "texto": "Roubo ou assalto"
+                  },
+                  {
+                    "valor": "furto",
+                    "texto": "Furto (batedores de carteira)"
+                  },
+                  {
+                    "valor": "assedio",
+                    "texto": "Assédio sexual ou moral"
+                  },
+                  {
+                    "valor": "agressao",
+                    "texto": "Agressão física ou verbal"
+                  },
+                  {
+                    "valor": "vandalismo",
+                    "texto": "Vandalismo"
+                  },
+                  {
+                    "valor": "nenhum",
+                    "texto": "Não, nunca"
+                  }
+                ]
+              },
+              {
+                "id": "p5_7_3",
+                "pergunta": "Há horários ou locais específicos em que você evita usar o transporte por insegurança?",
+                "tipo": "escolha_unica",
+                "obrigatorio": false,
+                "opcoes": [
+                  {
+                    "valor": "sim_noite",
+                    "texto": "Sim, à noite"
+                  },
+                  {
+                    "valor": "sim_madrugada",
+                    "texto": "Sim, na madrugada"
+                  },
+                  {
+                    "valor": "sim_locais",
+                    "texto": "Sim, em alguns bairros/locais específicos"
+                  },
+                  {
+                    "valor": "sim_varios",
+                    "texto": "Sim, vários horários e locais"
+                  },
+                  {
+                    "valor": "nao",
+                    "texto": "Não, uso normalmente"
+                  }
+                ]
+              }
+            ]
+          },
+          
+          {
+            "id": "cat_5_8",
+            "titulo": "Tarifas e Pagamento",
+            "icone": "💰",
+            "perguntas": [
+              {
+                "id": "p5_8_1",
+                "pergunta": "Como você avalia o VALOR da passagem?",
+                "tipo": "escolha_unica",
+                "obrigatorio": false,
+                "opcoes": [
+                  {
+                    "valor": "muito_caro",
+                    "texto": "Muito caro - valor abusivo"
+                  },
+                  {
+                    "valor": "caro",
+                    "texto": "Caro - poderia ser mais barato"
+                  },
+                  {
+                    "valor": "justo",
+                    "texto": "Justo - preço adequado"
+                  },
+                  {
+                    "valor": "barato",
+                    "texto": "Barato - valor bom"
+                  },
+                  {
+                    "valor": "gratuidade",
+                    "texto": "Tenho gratuidade/passe livre"
+                  }
+                ]
+              },
+              {
+                "id": "p5_8_2",
+                "pergunta": "Quanto você gasta aproximadamente por mês com transporte público?",
+                "tipo": "escolha_unica",
+                "obrigatorio": false,
+                "opcoes": [
+                  {
+                    "valor": "0",
+                    "texto": "R$ 0 (gratuidade)"
+                  },
+                  {
+                    "valor": "0-50",
+                    "texto": "Até R$ 50"
+                  },
+                  {
+                    "valor": "50-100",
+                    "texto": "R$ 50 a R$ 100"
+                  },
+                  {
+                    "valor": "100-150",
+                    "texto": "R$ 100 a R$ 150"
+                  },
+                  {
+                    "valor": "150-200",
+                    "texto": "R$ 150 a R$ 200"
+                  },
+                  {
+                    "valor": "200-300",
+                    "texto": "R$ 200 a R$ 300"
+                  },
+                  {
+                    "valor": "300+",
+                    "texto": "Mais de R$ 300"
+                  }
+                ]
+              },
+              {
+                "id": "p5_8_3",
+                "pergunta": "Você gostaria que tivesse INTEGRAÇÃO tarifária (pagar uma vez e usar mais de um ônibus)?",
+                "tipo": "escolha_unica",
+                "obrigatorio": false,
+                "opcoes": [
+                  {
+                    "valor": "sim_muito",
+                    "texto": "Sim, é essencial - economizaria muito"
+                  },
+                  {
+                    "valor": "sim",
+                    "texto": "Sim, seria útil"
+                  },
+                  {
+                    "valor": "indiferente",
+                    "texto": "Indiferente - não me afetaria"
+                  },
+                  {
+                    "valor": "nao",
+                    "texto": "Não, não precisa"
+                  },
+                  {
+                    "valor": "ja_tem",
+                    "texto": "Já existe integração"
+                  }
+                ]
+              },
+              {
+                "id": "p5_8_4",
+                "pergunta": "Quais formas de pagamento/benefícios você gostaria que existissem? (marque todos)",
+                "tipo": "multipla_escolha",
+                "obrigatorio": false,
+                "opcoes": [
+                  {
+                    "valor": "pix",
+                    "texto": "Pagamento por PIX direto no ônibus"
+                  },
+                  {
+                    "valor": "debito_credito",
+                    "texto": "Cartão de débito/crédito no ônibus"
+                  },
+                  {
+                    "valor": "app_pagamento",
+                    "texto": "Pagamento por app (QR Code)"
+                  },
+                  {
+                    "valor": "bilhete_unico",
+                    "texto": "Bilhete único para múltiplas viagens"
+                  },
+                  {
+                    "valor": "passe_mensal",
+                    "texto": "Passe mensal ilimitado"
+                  },
+                  {
+                    "valor": "desconto_estudante",
+                    "texto": "Mais descontos para estudantes"
+                  },
+                  {
+                    "valor": "desconto_idoso",
+                    "texto": "Mais descontos para idosos"
+                  },
+                  {
+                    "valor": "desconto_baixa_renda",
+                    "texto": "Tarifas sociais para baixa renda"
+                  },
+                  {
+                    "valor": "nenhuma",
+                    "texto": "Está bom como está"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      
+      {
+        "id": "secao_6",
+        "titulo": "Hierarquia de Prioridades para Melhoria",
+        "metodo_latch": "HIERARCHY",
+        "descricao": "Ordenação de importância - do mais ao menos importante",
+        "icone": "🎯",
+        "ordem": 6,
+        "contexto": {
+          "instrucao": "Numere de 1 a 10 as melhorias prioritárias, sendo 1 a MAIS importante e 10 a MENOS importante. Não pode repetir números."
+        },
+        "perguntas": [
+          {
+            "id": "p6_1",
+            "pergunta": "Ordene as prioridades de melhoria (1 = mais importante, 10 = menos importante)",
+            "tipo": "ranking",
+            "obrigatorio": true,
+            "validacao": {
+              "valores_unicos": true,
+              "mensagem_erro": "Cada prioridade deve ter um número único de 1 a 10"
+            },
+            "itens": [
+              {
+                "id": "prior_terminais",
+                "texto": "Mais terminais/pontos de atendimento físico em outros bairros",
+                "impacto": "Reduz necessidade de ir ao centro para serviços presenciais"
+              },
+              {
+                "id": "prior_linhas",
+                "texto": "Mais linhas e rotas de ônibus",
+                "impacto": "Aumenta opções de deslocamento e conectividade"
+              },
+              {
+                "id": "prior_frequencia",
+                "texto": "Maior frequência dos ônibus (reduzir tempo de espera)",
+                "impacto": "Menos tempo perdido esperando no ponto"
+              },
+              {
+                "id": "prior_pontualidade",
+                "texto": "Melhorar pontualidade e cumprimento de horários",
+                "impacto": "Mais previsibilidade e confiabilidade"
+              },
+              {
+                "id": "prior_info_digital",
+                "texto": "Sistema digital de informações (app/site com rotas e horários)",
+                "impacto": "Facilita planejamento de viagens e acesso à informação"
+              },
+              {
+                "id": "prior_cartao",
+                "texto": "Melhorar sistema de cartão (resolver invalidação, renovação online)",
+                "impacto": "Menos problemas com créditos e processos mais práticos"
+              },
+              {
+                "id": "prior_veiculos",
+                "texto": "Renovar frota (ônibus mais novos e confortáveis)",
+                "impacto": "Maior conforto e confiabilidade dos veículos"
+              },
+              {
+                "id": "prior_integracao",
+                "texto": "Integração tarifária (pagar uma vez, usar vários ônibus)",
+                "impacto": "Economia para quem precisa de mais de um ônibus"
+              },
+              {
+                "id": "prior_seguranca",
+                "texto": "Melhorar segurança (câmeras, iluminação, policiamento)",
+                "impacto": "Mais tranquilidade e proteção dos usuários"
+              },
+              {
+                "id": "prior_infraestrutura",
+                "texto": "Melhorar infraestrutura dos pontos (abrigos, bancos, iluminação)",
+                "impacto": "Mais conforto enquanto espera"
+              }
+            ]
+          },
+          {
+            "id": "p6_2",
+            "pergunta": "Se você pudesse escolher APENAS UMA melhoria, qual seria?",
+            "tipo": "escolha_unica",
+            "obrigatorio": false,
+            "opcoes_dinamicas": "copiar_de_p6_1"
+          }
+        ]
+      },
+      
+      {
+        "id": "secao_7",
+        "titulo": "Avaliação Geral e Comentários",
+        "descricao": "Impressões gerais e sugestões abertas",
+        "icone": "💭",
+        "ordem": 7,
+        "perguntas": [
+          {
+            "id": "p7_1",
+            "pergunta": "De 0 a 10, qual sua NOTA GERAL para o sistema de transporte público de Boa Vista?",
+            "tipo": "escala",
+            "obrigatorio": false,
+            "escala": {
+              "min": 0,
+              "max": 10,
+              "labels": {
+                "0": "Péssimo",
+                "5": "Regular",
+                "10": "Excelente"
+              }
+            }
+          },
+          {
+            "id": "p7_2",
+            "pergunta": "Você recomendaria o transporte público de Boa Vista para outras pessoas?",
+            "tipo": "escolha_unica",
+            "obrigatorio": false,
+            "opcoes": [
+              {
+                "valor": "sim_certeza",
+                "texto": "Sim, com certeza"
+              },
+              {
+                "valor": "sim_talvez",
+                "texto": "Sim, mas com ressalvas"
+              },
+              {
+                "valor": "neutro",
+                "texto": "Neutro - depende da situação"
+              },
+              {
+                "valor": "nao_provavelmente",
+                "texto": "Provavelmente não"
+              },
+              {
+                "valor": "nao_certeza",
+                "texto": "Definitivamente não"
+              }
+            ]
+          },
+          {
+            "id": "p7_3",
+            "pergunta": "O que você mais GOSTA no sistema atual?",
+            "tipo": "texto_longo",
+            "obrigatorio": false,
+            "placeholder": "Pontos positivos que você reconhece...",
+            "validacao": {
+              "max_caracteres": 500
+            }
+          },
+          {
+            "id": "p7_4",
+            "pergunta": "O que você mais NÃO GOSTA ou precisa melhorar com urgência?",
+            "tipo": "texto_longo",
+            "obrigatorio": false,
+            "placeholder": "Principais problemas ou insatisfações...",
+            "validacao": {
+              "max_caracteres": 500
+            }
+          },
+          {
+            "id": "p7_5",
+            "pergunta": "Sugestões gerais para melhoria do sistema",
+            "tipo": "texto_longo",
+            "obrigatorio": false,
+            "placeholder": "Compartilhe suas ideias, propostas e sugestões de melhoria...",
+            "validacao": {
+              "max_caracteres": 1000
+            }
+          },
+          {
+            "id": "p7_6",
+            "pergunta": "Comentários adicionais",
+            "tipo": "texto_longo",
+            "obrigatorio": false,
+            "placeholder": "Algo mais que gostaria de compartilhar que não foi abordado nas perguntas anteriores...",
+            "validacao": {
+              "max_caracteres": 1000
+            }
+          },
+          {
+            "id": "p7_7",
+            "pergunta": "Você gostaria de ser contatado para fornecer mais informações sobre suas respostas?",
+            "tipo": "escolha_unica",
+            "obrigatorio": false,
+            "opcoes": [
+              {
+                "valor": "sim",
+                "texto": "Sim, podem me contatar"
+              },
+              {
+                "valor": "nao",
+                "texto": "Não, prefiro não ser contatado"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    
+    "metadados": {
+      "total_secoes": 7,
+      "total_perguntas": 87,
+      "perguntas_obrigatorias": 3,
+      "tempo_estimado_minutos": 15,
+      "idioma": "pt-BR",
+      "objetivo": "Avaliar satisfação e identificar problemas específicos do transporte público municipal",
+      "publico_alvo": "Usuários e potenciais usuários do transporte público de Boa Vista-RR"
+    },
+    
+    "distribuicao_latch": {
+      "HIERARCHY": 2,
+      "LOCATION": 1,
+      "ALPHABET": 1,
+      "TIME": 1,
+      "CATEGORY": 1,
+      "GERAL": 1
+    },
+    
+    "configuracoes_coleta": {
+      "permite_salvar_rascunho": true,
+      "permite_editar_apos_envio": false,
+      "anonimo_opcional": true,
+      "captura_geolocation": false,
+      "captura_timestamp": true,
+      "captura_dispositivo": true,
+      "validacao_tempo_minimo": false,
+      "anti_spam": true
+    }
+  }
+}

@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliação do Sistema de Transporte Público - Boa Vista/RR</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .form-content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            border-left: 4px solid #667eea;
+            padding-left: 20px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-icon {
+            font-size: 24px;
+        }
+
+        .section-description {
+            font-size: 13px;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #34495e;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .radio-option,
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .radio-option:hover,
+        .checkbox-option:hover {
+            background: #f8f9fa;
+            border-color: #667eea;
+        }
+
+        .radio-option input[type="radio"],
+        .checkbox-option input[type="checkbox"] {
+            width: auto;
+            cursor: pointer;
+        }
+
+        .rating-scale {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .rating-option {
+            flex: 1;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .rating-option input[type="radio"] {
+            display: none;
+        }
+
+        .rating-option label {
+            display: block;
+            padding: 15px 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .rating-option input[type="radio"]:checked + label {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .rating-option label:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .info-box {
+            background: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #2c3e50;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .form-content {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .rating-scale {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚌 Avaliação do Sistema de Transporte Público</h1>
+            <p>Boa Vista - RR | Sua opinião é fundamental para melhorias no sistema</p>
+        </div>
+
+        <form class="form-content" id="avaliacaoForm">
+            
+            <!-- HIERARCHY: Dados do Respondente -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="section-icon">👤</span>
+                    Identificação do Respondente
+                </h2>
+                <p class="section-description">Organização hierárquica: dados pessoais primeiro</p>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo:</label>
+                        <input type="text" id="nome" name="nome" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="idade">Idade:</label>
+                        <input type="number" id="idade" name="idade" min="10" max="120">
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="email">E-mail:</label>
+                        <input type="email" id="email" name="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefone">Telefone:</label>
+                        <input type="tel" id="telefone" name="telefone">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Você é usuário regular do transporte público?</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="usuario_sim" name="usuario_regular" value="sim" required>
+                            <label for="usuario_sim">Sim, uso diariamente</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="usuario_as_vezes" name="usuario_regular" value="as_vezes">
+                            <label for="usuario_as_vezes">Uso ocasionalmente</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="usuario_nao" name="usuario_regular" value="nao">
+                            <label for="usuario_nao">Não uso</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LOCATION: Avaliação por Localização -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="section-icon">📍</span>
+                    Avaliação por Localização
+                </h2>
+                <p class="section-description">Organização por localização geográfica: pontos de parada e terminal</p>
+
+                <div class="info-box">
+                    ℹ️ <strong>Informação:</strong> O sistema possui dois pontos principais de parada no centro da cidade e um terminal físico.
+                </div>
+
+                <div class="form-group">
+                    <label for="bairro_origem">Qual bairro você parte habitualmente?</label>
+                    <input type="text" id="bairro_origem" name="bairro_origem" placeholder="Ex: Centro, Caçari, Paraviana...">
+                </div>
+
+                <div class="form-group">
+                    <label for="bairro_destino">Qual seu destino mais frequente?</label>
+                    <input type="text" id="bairro_destino" name="bairro_destino" placeholder="Ex: Centro, Industrial, Calungá...">
+                </div>
+
+                <div class="form-group">
+                    <label>Como você avalia a localização dos pontos de parada principais no centro?</label>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="loc_1" name="avaliacao_localizacao" value="1">
+                            <label for="loc_1">1<br>Péssima</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="loc_2" name="avaliacao_localizacao" value="2">
+                            <label for="loc_2">2<br>Ruim</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="loc_3" name="avaliacao_localizacao" value="3">
+                            <label for="loc_3">3<br>Regular</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="loc_4" name="avaliacao_localizacao" value="4">
+                            <label for="loc_4">4<br>Boa</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="loc_5" name="avaliacao_localizacao" value="5">
+                            <label for="loc_5">5<br>Excelente</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>A localização do terminal físico (único ponto de atendimento) é adequada?</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="terminal_adequado" name="terminal_localizacao" value="adequado">
+                            <label for="terminal_adequado">Sim, é de fácil acesso</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="terminal_dificil" name="terminal_localizacao" value="dificil">
+                            <label for="terminal_dificil">Não, é difícil de acessar</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="terminal_muito_longe" name="terminal_localizacao" value="muito_longe">
+                            <label for="terminal_muito_longe">Muito distante da minha região</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="sugestao_pontos">Sugira outros locais onde poderiam ter pontos de parada ou terminais:</label>
+                    <textarea id="sugestao_pontos" name="sugestao_pontos" placeholder="Descreva bairros ou referências..."></textarea>
+                </div>
+            </div>
+
+            <!-- ALPHABET: Problemas Alfabéticos/Categorizados -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="section-icon">🔤</span>
+                    Problemas Identificados (A-Z)
+                </h2>
+                <p class="section-description">Organização alfabética: principais problemas do sistema</p>
+
+                <div class="form-group">
+                    <label>Marque todos os problemas que você já enfrentou:</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="prob_atendimento" name="problemas[]" value="atendimento">
+                            <label for="prob_atendimento">Atendimento inadequado no terminal</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="prob_cartao_invalidado" name="problemas[]" value="cartao_invalidado">
+                            <label for="prob_cartao_invalidado">Cartão com crédito invalidado/não reconhecido</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="prob_distancia" name="problemas[]" value="distancia">
+                            <label for="prob_distancia">Distância excessiva até o terminal físico</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="prob_espera" name="problemas[]" value="espera">
+                            <label for="prob_espera">Espera prolongada nos pontos de parada</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="prob_falta_info" name="problemas[]" value="falta_info">
+                            <label for="prob_falta_info">Falta de informação sobre rotas</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="prob_horarios" name="problemas[]" value="horarios">
+                            <label for="prob_horarios">Horários irregulares/não cumpridos</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="prob_lotacao" name="problemas[]" value="lotacao">
+                            <label for="prob_lotacao">Lotação excessiva dos ônibus</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="prob_poucas_linhas" name="problemas[]" value="poucas_linhas">
+                            <label for="prob_poucas_linhas">Poucas opções de linhas/rotas</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="prob_recarga" name="problemas[]" value="recarga">
+                            <label for="prob_recarga">Problemas com recarga pelo WhatsApp</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="prob_renovacao" name="problemas[]" value="renovacao">
+                            <label for="prob_renovacao">Renovação de cartão somente no local físico</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="outros_problemas">Outros problemas não listados:</label>
+                    <textarea id="outros_problemas" name="outros_problemas" placeholder="Descreva outros problemas que você enfrenta..."></textarea>
+                </div>
+            </div>
+
+            <!-- TIME: Avaliação Temporal -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="section-icon">⏰</span>
+                    Avaliação por Tempo
+                </h2>
+                <p class="section-description">Organização temporal: frequência, pontualidade e duração</p>
+
+                <div class="form-group">
+                    <label>Com que frequência você utiliza o transporte público?</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="freq_diaria" name="frequencia_uso" value="diaria">
+                            <label for="freq_diaria">Diariamente (5-7 vezes por semana)</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="freq_semanal" name="frequencia_uso" value="semanal">
+                            <label for="freq_semanal">Semanalmente (2-4 vezes por semana)</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="freq_ocasional" name="frequencia_uso" value="ocasional">
+                            <label for="freq_ocasional">Ocasionalmente (1 vez por semana ou menos)</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="freq_rara" name="frequencia_uso" value="rara">
+                            <label for="freq_rara">Raramente</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Qual período do dia você mais utiliza?</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="periodo_manha" name="periodo[]" value="manha">
+                            <label for="periodo_manha">Manhã (6h - 12h)</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="periodo_tarde" name="periodo[]" value="tarde">
+                            <label for="periodo_tarde">Tarde (12h - 18h)</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="periodo_noite" name="periodo[]" value="noite">
+                            <label for="periodo_noite">Noite (18h - 22h)</label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="periodo_madrugada" name="periodo[]" value="madrugada">
+                            <label for="periodo_madrugada">Madrugada (22h - 6h)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Quanto tempo você geralmente espera no ponto de parada?</label>
+                    <select name="tempo_espera">
+                        <option value="">Selecione...</option>
+                        <option value="0-10">0 a 10 minutos</option>
+                        <option value="10-20">10 a 20 minutos</option>
+                        <option value="20-30">20 a 30 minutos</option>
+                        <option value="30-45">30 a 45 minutos</option>
+                        <option value="45+">Mais de 45 minutos</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Como você avalia a pontualidade dos ônibus?</label>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="pont_1" name="avaliacao_pontualidade" value="1">
+                            <label for="pont_1">1<br>Péssima</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="pont_2" name="avaliacao_pontualidade" value="2">
+                            <label for="pont_2">2<br>Ruim</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="pont_3" name="avaliacao_pontualidade" value="3">
+                            <label for="pont_3">3<br>Regular</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="pont_4" name="avaliacao_pontualidade" value="4">
+                            <label for="pont_4">4<br>Boa</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="pont_5" name="avaliacao_pontualidade" value="5">
+                            <label for="pont_5">5<br>Excelente</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="tempo_viagem">Quanto tempo dura sua viagem em média?</label>
+                    <input type="text" id="tempo_viagem" name="tempo_viagem" placeholder="Ex: 30 minutos, 1 hora...">
+                </div>
+            </div>
+
+            <!-- CATEGORY: Categorias de Serviço -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="section-icon">📋</span>
+                    Avaliação por Categoria de Serviço
+                </h2>
+                <p class="section-description">Organização por categoria: diferentes aspectos do serviço</p>
+
+                <div class="form-group">
+                    <label><strong>Sistema de Recarga - WhatsApp</strong></label>
+                    <div class="info-box">
+                        ℹ️ Atualmente a recarga pode ser feita via chatbot no WhatsApp
+                    </div>
+                    <label>Como você avalia o sistema de recarga pelo WhatsApp?</label>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="whats_1" name="avaliacao_whatsapp" value="1">
+                            <label for="whats_1">1<br>Péssimo</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="whats_2" name="avaliacao_whatsapp" value="2">
+                            <label for="whats_2">2<br>Ruim</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="whats_3" name="avaliacao_whatsapp" value="3">
+                            <label for="whats_3">3<br>Regular</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="whats_4" name="avaliacao_whatsapp" value="4">
+                            <label for="whats_4">4<br>Bom</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="whats_5" name="avaliacao_whatsapp" value="5">
+                            <label for="whats_5">5<br>Excelente</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="whats_na" name="avaliacao_whatsapp" value="na">
+                            <label for="whats_na">N/A<br>Nunca usei</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="problema_whatsapp">Se teve problemas com recarga pelo WhatsApp, descreva:</label>
+                    <textarea id="problema_whatsapp" name="problema_whatsapp" placeholder="Ex: demora no processamento, falha no reconhecimento do pagamento..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label><strong>Sistema de Cartão - Terminal Físico</strong></label>
+                    <div class="info-box">
+                        ℹ️ Renovação de cartão disponível apenas no terminal físico único
+                    </div>
+                    <label>Como você avalia o atendimento no terminal físico?</label>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="term_1" name="avaliacao_terminal" value="1">
+                            <label for="term_1">1<br>Péssimo</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="term_2" name="avaliacao_terminal" value="2">
+                            <label for="term_2">2<br>Ruim</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="term_3" name="avaliacao_terminal" value="3">
+                            <label for="term_3">3<br>Regular</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="term_4" name="avaliacao_terminal" value="4">
+                            <label for="term_4">4<br>Bom</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="term_5" name="avaliacao_terminal" value="5">
+                            <label for="term_5">5<br>Excelente</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="term_na" name="avaliacao_terminal" value="na">
+                            <label for="term_na">N/A<br>Nunca fui</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Você já teve problemas com crédito invalidado no cartão?</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="credito_sim" name="credito_invalidado" value="sim_frequente">
+                            <label for="credito_sim">Sim, frequentemente</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="credito_as_vezes" name="credito_invalidado" value="sim_as_vezes">
+                            <label for="credito_as_vezes">Sim, algumas vezes</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="credito_nao" name="credito_invalidado" value="nao">
+                            <label for="credito_nao">Não, nunca tive problemas</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><strong>Informações e Rotas</strong></label>
+                    <div class="info-box">
+                        ℹ️ O sistema atualmente não possui visualização de rotas
+                    </div>
+                    <label>A falta de um sistema de visualização de rotas prejudica seu uso do transporte?</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="rotas_muito" name="impacto_rotas" value="muito">
+                            <label for="rotas_muito">Sim, muito. Dificulta bastante</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="rotas_moderado" name="impacto_rotas" value="moderado">
+                            <label for="rotas_moderado">Sim, moderadamente</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="rotas_pouco" name="impacto_rotas" value="pouco">
+                            <label for="rotas_pouco">Pouco, me adapto</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="rotas_nao" name="impacto_rotas" value="nao">
+                            <label for="rotas_nao">Não prejudica, conheço as rotas</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><strong>Rede de Ônibus</strong></label>
+                    <label>Como você avalia a quantidade de linhas/opções disponíveis?</label>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="rede_1" name="avaliacao_rede" value="1">
+                            <label for="rede_1">1<br>Muito<br>limitada</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="rede_2" name="avaliacao_rede" value="2">
+                            <label for="rede_2">2<br>Limitada</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="rede_3" name="avaliacao_rede" value="3">
+                            <label for="rede_3">3<br>Razoável</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="rede_4" name="avaliacao_rede" value="4">
+                            <label for="rede_4">4<br>Boa</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="rede_5" name="avaliacao_rede" value="5">
+                            <label for="rede_5">5<br>Excelente</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="rotas_faltantes">Quais rotas/linhas você gostaria que existissem?</label>
+                    <textarea id="rotas_faltantes" name="rotas_faltantes" placeholder="Ex: Linha direta do Caçari para o Aeroporto..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label><strong>Conforto e Condições dos Veículos</strong></label>
+                    <label>Como você avalia o conforto e as condições dos ônibus?</label>
+                    <div class="rating-scale">
+                        <div class="rating-option">
+                            <input type="radio" id="conf_1" name="avaliacao_conforto" value="1">
+                            <label for="conf_1">1<br>Péssimo</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="conf_2" name="avaliacao_conforto" value="2">
+                            <label for="conf_2">2<br>Ruim</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="conf_3" name="avaliacao_conforto" value="3">
+                            <label for="conf_3">3<br>Regular</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="conf_4" name="avaliacao_conforto" value="4">
+                            <label for="conf_4">4<br>Bom</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="conf_5" name="avaliacao_conforto" value="5">
+                            <label for="conf_5">5<br>Excelente</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HIERARCHY: Prioridades de Melhoria -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="section-icon">🎯</span>
+                    Hierarquia de Prioridades
+                </h2>
+                <p class="section-description">Organização hierárquica: do mais importante ao menos importante</p>
+
+                <div class="form-group">
+                    <label>Numere de 1 a 5 (sendo 1 o mais importante) as melhorias prioritárias:</label>
+                    
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-top: 15px;">
+                        <div class="form-group">
+                            <label for="prior_terminais">Mais terminais/pontos de atendimento físico:</label>
+                            <select id="prior_terminais" name="prioridade_terminais" required>
+                                <option value="">Selecione a prioridade...</option>
+                                <option value="1">1 - Mais importante</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5 - Menos importante</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prior_rotas">Mais linhas/rotas de ônibus:</label>
+                            <select id="prior_rotas" name="prioridade_rotas" required>
+                                <option value="">Selecione a prioridade...</option>
+                                <option value="1">1 - Mais importante</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5 - Menos importante</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prior_info">Sistema de visualização de rotas e horários:</label>
+                            <select id="prior_info" name="prioridade_info" required>
+                                <option value="">Selecione a prioridade...</option>
+                                <option value="1">1 - Mais importante</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5 - Menos importante</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prior_cartao">Melhoria no sistema de cartão (recarga/renovação):</label>
+                            <select id="prior_cartao" name="prioridade_cartao" required>
+                                <option value="">Selecione a prioridade...</option>
+                                <option value="1">1 - Mais importante</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5 - Menos importante</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prior_pontualidade">Pontualidade e frequência dos ônibus:</label>
+                            <select id="prior_pontualidade" name="prioridade_pontualidade" required>
+                                <option value="">Selecione a prioridade...</option>
+                                <option value="1">1 - Mais importante</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5 - Menos importante</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Avaliação Geral e Sugestões -->
+            <div class="section">
+                <h2 class="section-title">
+                    <span class="section-icon">💭</span>
+                    Avaliação Geral e Sugestões
+                </h2>
+
+                <div class="form-group">
+                    <label>De 0 a 10, qual sua nota geral para o sistema de transporte público de Boa Vista?</label>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;">
+                        <div class="rating-option">
+                            <input type="radio" id="nota_0" name="nota_geral" value="0">
+                            <label for="nota_0">0</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="nota_1" name="nota_geral" value="1">
+                            <label for="nota_1">1</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="nota_2" name="nota_geral" value="2">
+                            <label for="nota_2">2</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="nota_3" name="nota_geral" value="3">
+                            <label for="nota_3">3</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="nota_4" name="nota_geral" value="4">
+                            <label for="nota_4">4</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="nota_5" name="nota_geral" value="5">
+                            <label for="nota_5">5</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="nota_6" name="nota_geral" value="6">
+                            <label for="nota_6">6</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="nota_7" name="nota_geral" value="7">
+                            <label for="nota_7">7</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="nota_8" name="nota_geral" value="8">
+                            <label for="nota_8">8</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="nota_9" name="nota_geral" value="9">
+                            <label for="nota_9">9</label>
+                        </div>
+                        <div class="rating-option">
+                            <input type="radio" id="nota_10" name="nota_geral" value="10">
+                            <label for="nota_10">10</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="sugestoes_gerais">Sugestões gerais para melhoria do sistema:</label>
+                    <textarea id="sugestoes_gerais" name="sugestoes_gerais" placeholder="Compartilhe suas ideias e sugestões..." rows="5"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="comentarios_finais">Comentários adicionais:</label>
+                    <textarea id="comentarios_finais" name="comentarios_finais" placeholder="Algo mais que gostaria de compartilhar..." rows="3"></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">📤 Enviar Avaliação</button>
+        </form>
+    </div>
+
+    <div id="jsonOutput" style="display: none; margin-top: 30px; padding: 30px; background: #f8f9fa; border-radius: 10px;">
+        <h2 style="color: #2c3e50; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+            <span>📄</span> Dados Capturados em JSON
+        </h2>
+        <div style="background: #2c3e50; color: #00ff00; padding: 20px; border-radius: 8px; font-family: 'Courier New', monospace; font-size: 13px; overflow-x: auto; max-height: 600px; overflow-y: auto;">
+            <pre id="jsonContent" style="margin: 0; white-space: pre-wrap; word-wrap: break-word;"></pre>
+        </div>
+        <div style="margin-top: 20px; display: flex; gap: 10px;">
+            <button onclick="copiarJSON()" style="background: #3498db; color: white; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; flex: 1;">
+                📋 Copiar JSON
+            </button>
+            <button onclick="baixarJSON()" style="background: #27ae60; color: white; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; flex: 1;">
+                💾 Baixar JSON
+            </button>
+            <button onclick="limparFormulario()" style="background: #e74c3c; color: white; padding: 12px 24px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; flex: 1;">
+                🔄 Novo Formulário
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let dadosColetados = null;
+
+        document.getElementById('avaliacaoForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validação das prioridades (não podem repetir)
+            const prioridades = [
+                document.querySelector('[name="prioridade_terminais"]').value,
+                document.querySelector('[name="prioridade_rotas"]').value,
+                document.querySelector('[name="prioridade_info"]').value,
+                document.querySelector('[name="prioridade_cartao"]').value,
+                document.querySelector('[name="prioridade_pontualidade"]').value
+            ];
+            
+            const prioridadesSet = new Set(prioridades.filter(p => p !== ''));
+            
+            if (prioridadesSet.size !== 5) {
+                alert('⚠️ Por favor, atribua uma prioridade diferente (de 1 a 5) para cada item de melhoria. Não é permitido repetir valores.');
+                return;
+            }
+            
+            // Coleta todos os dados do formulário
+            const formData = new FormData(this);
+            
+            // Estrutura organizada por método LATCH
+            dadosColetados = {
+                "metadados": {
+                    "data_envio": new Date().toISOString(),
+                    "timestamp": Date.now(),
+                    "municipio": "Boa Vista",
+                    "estado": "Roraima",
+                    "metodo_organizacao": "LATCH"
+                },
+                "secao_1_identificacao": {
+                    "metodo_latch": "HIERARCHY",
+                    "nome": formData.get('nome') || '',
+                    "idade": formData.get('idade') || null,
+                    "email": formData.get('email') || '',
+                    "telefone": formData.get('telefone') || '',
+                    "usuario_regular": formData.get('usuario_regular') || ''
+                },
+                "secao_2_localizacao": {
+                    "metodo_latch": "LOCATION",
+                    "bairro_origem": formData.get('bairro_origem') || '',
+                    "bairro_destino": formData.get('bairro_destino') || '',
+                    "avaliacao_localizacao_pontos": parseInt(formData.get('avaliacao_localizacao')) || null,
+                    "terminal_localizacao": formData.get('terminal_localizacao') || '',
+                    "sugestao_novos_pontos": formData.get('sugestao_pontos') || ''
+                },
+                "secao_3_problemas_alfabeticos": {
+                    "metodo_latch": "ALPHABET",
+                    "problemas_enfrentados": formData.getAll('problemas[]') || [],
+                    "outros_problemas": formData.get('outros_problemas') || ''
+                },
+                "secao_4_avaliacao_temporal": {
+                    "metodo_latch": "TIME",
+                    "frequencia_uso": formData.get('frequencia_uso') || '',
+                    "periodos_uso": formData.getAll('periodo[]') || [],
+                    "tempo_espera": formData.get('tempo_espera') || '',
+                    "avaliacao_pontualidade": parseInt(formData.get('avaliacao_pontualidade')) || null,
+                    "tempo_viagem_medio": formData.get('tempo_viagem') || ''
+                },
+                "secao_5_categorias_servico": {
+                    "metodo_latch": "CATEGORY",
+                    "sistema_recarga_whatsapp": {
+                        "avaliacao": parseInt(formData.get('avaliacao_whatsapp')) || null,
+                        "problemas_descricao": formData.get('problema_whatsapp') || ''
+                    },
+                    "sistema_cartao_terminal": {
+                        "avaliacao_terminal": parseInt(formData.get('avaliacao_terminal')) || null,
+                        "credito_invalidado": formData.get('credito_invalidado') || ''
+                    },
+                    "informacoes_rotas": {
+                        "impacto_falta_visualizacao": formData.get('impacto_rotas') || ''
+                    },
+                    "rede_onibus": {
+                        "avaliacao_rede": parseInt(formData.get('avaliacao_rede')) || null,
+                        "rotas_faltantes": formData.get('rotas_faltantes') || ''
+                    },
+                    "conforto_veiculos": {
+                        "avaliacao_conforto": parseInt(formData.get('avaliacao_conforto')) || null
+                    }
+                },
+                "secao_6_hierarquia_prioridades": {
+                    "metodo_latch": "HIERARCHY",
+                    "mais_terminais": parseInt(formData.get('prioridade_terminais')) || null,
+                    "mais_rotas": parseInt(formData.get('prioridade_rotas')) || null,
+                    "sistema_informacao": parseInt(formData.get('prioridade_info')) || null,
+                    "melhoria_cartao": parseInt(formData.get('prioridade_cartao')) || null,
+                    "pontualidade_frequencia": parseInt(formData.get('prioridade_pontualidade')) || null
+                },
+                "secao_7_avaliacao_geral": {
+                    "nota_geral": parseInt(formData.get('nota_geral')) || null,
+                    "pontos_positivos": formData.get('sugestoes_gerais') || '',
+                    "comentarios_adicionais": formData.get('comentarios_finais') || ''
+                }
+            };
+            
+            // Exibe o JSON formatado na tela
+            exibirJSON();
+            
+            // Scroll suave até o JSON
+            setTimeout(() => {
+                document.getElementById('jsonOutput').scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }, 100);
+            
+            // Mensagem de sucesso
+            alert('✅ Formulário processado com sucesso!\n\nOs dados foram capturados em formato JSON e estão visíveis abaixo do formulário.');
+        });
+
+        function exibirJSON() {
+            const jsonOutput = document.getElementById('jsonOutput');
+            const jsonContent = document.getElementById('jsonContent');
+            
+            // Formata o JSON com identação
+            const jsonFormatado = JSON.stringify(dadosColetados, null, 2);
+            
+            jsonContent.textContent = jsonFormatado;
+            jsonOutput.style.display = 'block';
+        }
+
+        function copiarJSON() {
+            const jsonText = JSON.stringify(dadosColetados, null, 2);
+            
+            navigator.clipboard.writeText(jsonText).then(() => {
+                alert('✅ JSON copiado para a área de transferência!');
+            }).catch(err => {
+                // Fallback para navegadores antigos
+                const textarea = document.createElement('textarea');
+                textarea.value = jsonText;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                alert('✅ JSON copiado para a área de transferência!');
+            });
+        }
+
+        function baixarJSON() {
+            const jsonText = JSON.stringify(dadosColetados, null, 2);
+            const blob = new Blob([jsonText], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            
+            const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+            link.download = `avaliacao-transporte-boavista-${timestamp}.json`;
+            link.href = url;
+            link.click();
+            
+            URL.revokeObjectURL(url);
+            alert('✅ JSON baixado com sucesso!');
+        }
+
+        function limparFormulario() {
+            if (confirm('🔄 Deseja realmente limpar o formulário e começar uma nova avaliação?')) {
+                document.getElementById('avaliacaoForm').reset();
+                document.getElementById('jsonOutput').style.display = 'none';
+                dadosColetados = null;
+                
+                // Scroll para o topo
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
